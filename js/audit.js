@@ -5,7 +5,9 @@
 
 // Local backend endpoint
 import { waitForUser } from "./auth.js";
-const AUDIT_API = "http://localhost:3000/api/audit";
+
+const AUDIT_API = "https://accessicheck-u9la.onrender.com/api/audit";
+
 
 const STORAGE_KEY = "accessiCheckAuditHistory";
 

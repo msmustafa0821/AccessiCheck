@@ -126,7 +126,7 @@ node server.js
 The backend server runs at:
 
 ```text
-http://localhost:3000
+https://accessicheck-u9la.onrender.com
 ```
 
 ## 🔍 How It Works

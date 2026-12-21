@@ -4,7 +4,7 @@
 
 import { waitForUser } from "./auth.js";
 
-const ASSISTANT_API = "http://localhost:3000/api/assistant";
+const ASSISTANT_API = "https://accessicheck-u9la.onrender.com/api/assistant";
 
 const toggle = document.getElementById("assistantToggle");
 const panel = document.getElementById("assistantPanel");
