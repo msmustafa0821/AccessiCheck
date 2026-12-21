@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AccessiCheck Improvement Lab - Explore practical accessibility techniques, WCAG standards and accessible code solutions.">
+    <title>Improvement Lab | AccessiCheck</title>
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("accessiCheckTheme")||"dark"}catch(e){}</script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/improvement.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dashboard-page improvement-page" data-page="improvement">
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="index.html" class="brand sidebar-brand">
+                <div class="brand-icon"><i data-lucide="accessibility"></i></div>
+                <span>Accessi<span class="brand-highlight">Check</span></span>
+            </a>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a href="dashboard.html" class="sidebar-link">
+                    <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                </a>
+
+                <a href="websites.html" class="sidebar-link">
+                    <i data-lucide="globe"></i><span>Websites</span>
+                </a>
+
+                <a href="audit.html" class="sidebar-link">
+                    <i data-lucide="scan-search"></i><span>New Audit</span>
+                </a>
+
+                <a href="report.html" class="sidebar-link">
+                    <i data-lucide="file-chart-column"></i><span>Audit Reports</span>
+                </a>
+
+                <a href="improvement.html" class="sidebar-link active">
+                    <i data-lucide="accessibility"></i><span>Improvement Lab</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-label">RESOURCES</div>
+
+            <nav class="sidebar-nav">
+                <a href="about.html" class="sidebar-link">
+                    <i data-lucide="info"></i><span>Learn More</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-footer-wrap">
+                    <button type="button" class="sidebar-footer sidebar-footer-btn" id="principlesToggle" aria-expanded="false" aria-controls="principlesPanel">
+                        <div class="sidebar-footer-icon">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                        <div>
+                            <strong>Accessibility First</strong>
+                            <small>Building inclusive experiences</small>
+                        </div>
+                        <i data-lucide="chevron-down" class="sidebar-footer-chevron"></i>
+                    </button>
+
+                    <div class="sidebar-footer-panel" id="principlesPanel" hidden>
+                        <p>AccessiCheck follows the four WCAG principles: content must be Perceivable, Operable, Understandable and Robust.</p>
+                        <a href="about.html">Learn how we evaluate <i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                </div>
+
+                <a href="index.html" class="sidebar-link">
+                    <i data-lucide="house"></i><span>Back to Home</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" aria-expanded="false">
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <div class="breadcrumb">
+                        <span>Workspace</span>
+                        <i data-lucide="chevron-right"></i>
+                        <strong>Improvement Lab</strong>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" class="btn btn-outline" id="assistantToggle" aria-expanded="false" aria-controls="assistantPanel">
+                        <i data-lucide="message-circle"></i>
+                        Ask AccessiCheck
+                    </button>
+                    <span class="topbar-status">
+                        <span class="status-dot"></span>
+                        Accessibility Learning Hub
+                    </span>
+                </div>
+            </header>
+
+            <div class="dashboard-content improvement-content">
+
+                <!-- HERO -->
+                <section class="improvement-hero">
+
+                    <div class="hero-text">
+                        <span class="eyebrow">
+                            <i data-lucide="graduation-cap"></i>
+                            ACCESSIBILITY KNOWLEDGE CENTRE
+                        </span>
+
+                        <h1>
+                            Build for Everyone.
+                            <span>Design Without Barriers.</span>
+                        </h1>
+
+                        <p>
+                            Go beyond identifying accessibility issues.
+                            Understand the problem, explore practical solutions,
+                            and learn how to build inclusive digital experiences
+                            using real-world development techniques.
+                        </p>
+
+                        <div class="hero-buttons">
+                            <a href="#learningModules" class="hero-button">
+                                Start Learning
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+
+                            <a href="#bestPractices" class="btn btn-outline">
+                                View Best Practices
+                                <i data-lucide="book-open"></i>
+                            </a>
+                        </div>
+
+                        <div class="hero-trust">
+                            <i data-lucide="shield-check"></i>
+                            <span>Based on Web Content Accessibility Guidelines (WCAG)</span>
+                        </div>
+                    </div>
+
+                    <div class="improvement-visual">
+                        <div class="improvement-visual-icon">
+                            <i data-lucide="accessibility"></i>
+                        </div>
+                        <span>Accessibility is for everyone</span>
+                    </div>
+
+                </section>
+
+                <!-- WORKFLOW -->
+                <section class="improvement-intro">
+
+                    <div class="intro-heading">
+                        <span class="eyebrow">THE IMPROVEMENT WORKFLOW</span>
+                        <h2>From Problems to Practical Solutions</h2>
+                        <p>
+                            Accessibility improvement is a continuous process.
+                            Learn how to identify barriers, understand their impact,
+                            and implement meaningful solutions.
+                        </p>
+                    </div>
+
+                    <div class="intro-steps">
+                        <div class="intro-step">
+                            <span class="step-number">01</span>
+                            <div>
+                                <i data-lucide="search"></i>
+                                <h3>Identify</h3>
+                                <p>Recognize accessibility barriers.</p>
+                            </div>
+                        </div>
+
+                        <div class="intro-step">
+                            <span class="step-number">02</span>
+                            <div>
+                                <i data-lucide="brain"></i>
+                                <h3>Understand</h3>
+                                <p>Discover who is affected and why.</p>
+                            </div>
+                        </div>
+
+                        <div class="intro-step">
+                            <span class="step-number">03</span>
+                            <div>
+                                <i data-lucide="code-2"></i>
+                                <h3>Implement</h3>
+                                <p>Apply accessible coding practices.</p>
+                            </div>
+                        </div>
+
+                        <div class="intro-step">
+                            <span class="step-number">04</span>
+                            <div>
+                                <i data-lucide="check-circle"></i>
+                                <h3>Improve</h3>
+                                <p>Build better digital experiences.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- MODULES -->
+                <section class="improvement-modules" id="learningModules">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">THE LEARNING LIBRARY</span>
+                            <h2>Explore Accessibility Modules</h2>
+                            <p>
+                                Six essential areas of web accessibility.
+                                Select a module to explore the problem,
+                                its impact and the correct implementation.
+                            </p>
+                        </div>
+
+                        <div class="module-count">
+                            <i data-lucide="layers"></i>
+                            <span>06 MODULES</span>
+                        </div>
+                    </div>
+
+                    <div class="module-grid">
+
+                        <article class="module-card">
+                            <div class="module-card-top">
+                                <div class="module-icon">
+                                    <i data-lucide="image"></i>
+                                </div>
+                                <span class="module-number">01</span>
+                            </div>
+                            <span class="module-category">IMAGES & MEDIA</span>
+                            <h3>Alternative Text</h3>
+                            <p>
+                                Make meaningful images understandable to
+                                people using screen readers through
+                                descriptive alternative text.
+                            </p>
+                            <div class="module-meta">
+                                <span><i data-lucide="accessibility"></i> Screen Readers</span>
+                                <span>WCAG 1.1.1</span>
+                            </div>
+                            <button class="module-button" data-module="alt-text" type="button">
+                                Explore Solution
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </article>
+
+                        <article class="module-card">
+                            <div class="module-card-top">
+                                <div class="module-icon">
+                                    <i data-lucide="palette"></i>
+                                </div>
+                                <span class="module-number">02</span>
+                            </div>
+                            <span class="module-category">VISUAL DESIGN</span>
+                            <h3>Color Contrast</h3>
+                            <p>
+                                Improve readability by maintaining sufficient
+                                contrast between text, backgrounds and
+                                interactive elements.
+                            </p>
+                            <div class="module-meta">
+                                <span><i data-lucide="eye"></i> Readability</span>
+                                <span>WCAG 1.4.3</span>
+                            </div>
+                            <button class="module-button" data-module="contrast" type="button">
+                                Explore Solution
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </article>
+
+                        <article class="module-card">
+                            <div class="module-card-top">
+                                <div class="module-icon">
+                                    <i data-lucide="keyboard"></i>
+                                </div>
+                                <span class="module-number">03</span>
+                            </div>
+                            <span class="module-category">NAVIGATION</span>
+                            <h3>Keyboard Accessibility</h3>
+                            <p>
+                                Ensure users can navigate menus, links and
+                                interactive controls without depending
+                                on a mouse.
+                            </p>
+                            <div class="module-meta">
+                                <span><i data-lucide="command"></i> Keyboard Users</span>
+                                <span>WCAG 2.1.1</span>
+                            </div>
+                            <button class="module-button" data-module="keyboard" type="button">
+                                Explore Solution
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </article>
+
+                        <article class="module-card">
+                            <div class="module-card-top">
+                                <div class="module-icon orange">
+                                    <i data-lucide="file-input"></i>
+                                </div>
+                                <span class="module-number">04</span>
+                            </div>
+                            <span class="module-category">FORMS & INPUTS</span>
+                            <h3>Accessible Forms</h3>
+                            <p>
+                                Build understandable forms with associated
+                                labels, clear instructions and useful
+                                error messages.
+                            </p>
+                            <div class="module-meta">
+                                <span><i data-lucide="clipboard-list"></i> Form Controls</span>
+                                <span>WCAG 3.3.2</span>
+                            </div>
+                            <button class="module-button" data-module="forms" type="button">
+                                Explore Solution
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </article>
+
+                        <article class="module-card">
+                            <div class="module-card-top">
+                                <div class="module-icon">
+                                    <i data-lucide="heading"></i>
+                                </div>
+                                <span class="module-number">05</span>
+                            </div>
+                            <span class="module-category">CONTENT STRUCTURE</span>
+                            <h3>Heading Hierarchy</h3>
+                            <p>
+                                Organize content with meaningful headings
+                                and semantic HTML so users can understand
+                                and navigate page structure.
+                            </p>
+                            <div class="module-meta">
+                                <span><i data-lucide="list-tree"></i> Page Structure</span>
+                                <span>WCAG 1.3.1</span>
+                            </div>
+                            <button class="module-button" data-module="headings" type="button">
+                                Explore Solution
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </article>
+
+                        <article class="module-card">
+                            <div class="module-card-top">
+                                <div class="module-icon">
+                                    <i data-lucide="mouse-pointer-click"></i>
+                                </div>
+                                <span class="module-number">06</span>
+                            </div>
+                            <span class="module-category">INTERACTION DESIGN</span>
+                            <h3>Accessible Buttons</h3>
+                            <p>
+                                Create controls with meaningful accessible
+                                names, appropriate semantics and visible
+                                keyboard focus indicators.
+                            </p>
+                            <div class="module-meta">
+                                <span><i data-lucide="mouse-pointer"></i> Interactions</span>
+                                <span>WCAG 4.1.2</span>
+                            </div>
+                            <button class="module-button" data-module="buttons" type="button">
+                                Explore Solution
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </article>
+
+                    </div>
+                </section>
+
+                <!-- SOLUTION PANEL -->
+                <section class="solution-section" id="solutionSection" hidden>
+
+                    <div class="solution-header">
+                        <div>
+                            <span class="eyebrow">
+                                <i data-lucide="code-2"></i>
+                                INTERACTIVE ACCESSIBILITY WORKSHOP
+                            </span>
+                            <h2 id="solutionTitle">Solution</h2>
+                            <p id="solutionDescription"></p>
+                        </div>
+
+                        <button id="closeSolution" class="close-solution" type="button" aria-label="Close solution">
+                            <i data-lucide="x"></i>
+                        </button>
+                    </div>
+
+                    <div class="solution-info-grid">
+                        <div class="solution-info-card">
+                            <div class="solution-info-heading">
+                                <i data-lucide="alert-circle"></i>
+                                <span class="solution-label">THE PROBLEM</span>
+                            </div>
+                            <div id="solutionProblem"></div>
+                        </div>
+
+                        <div class="solution-info-card">
+                            <div class="solution-info-heading">
+                                <i data-lucide="users"></i>
+                                <span class="solution-label">WHY IT MATTERS</span>
+                            </div>
+                            <div id="solutionImpact"></div>
+                        </div>
+                    </div>
+
+                    <div class="code-comparison">
+                        <div class="code-example bad-example">
+                            <div class="code-example-header">
+                                <div>
+                                    <i data-lucide="x-circle"></i>
+                                    <span>INACCESSIBLE CODE</span>
+                                </div>
+                                <span class="code-status">NEEDS FIX</span>
+                            </div>
+                            <pre><code id="badCode"></code></pre>
+                        </div>
+
+                        <div class="code-example good-example">
+                            <div class="code-example-header">
+                                <div>
+                                    <i data-lucide="check-circle"></i>
+                                    <span>ACCESSIBLE SOLUTION</span>
+                                </div>
+                                <span class="code-status">IMPROVED</span>
+                            </div>
+                            <pre><code id="goodCode"></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="wcag-reference">
+                        <div class="wcag-reference-icon">
+                            <i data-lucide="book-open"></i>
+                        </div>
+                        <div>
+                            <strong>WCAG TECHNICAL REFERENCE</strong>
+                            <p id="wcagReference"></p>
+                        </div>
+                        <i data-lucide="external-link" class="reference-arrow"></i>
+                    </div>
+
+                </section>
+
+                <!-- WCAG PRINCIPLES -->
+                <section class="wcag-principles">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">THE FOUNDATION OF ACCESSIBILITY</span>
+                            <h2>Understand the Four WCAG Principles</h2>
+                            <p>The Web Content Accessibility Guidelines are built around four fundamental principles.</p>
+                        </div>
+                    </div>
+
+                    <div class="wcag-principles-grid">
+                        <article class="wcag-principle-card">
+                            <span class="principle-number">01</span>
+                            <i data-lucide="eye"></i>
+                            <h3>Perceivable</h3>
+                            <p>Information and user interface components must be presentable in ways users can perceive.</p>
+                        </article>
+
+                        <article class="wcag-principle-card">
+                            <span class="principle-number">02</span>
+                            <i data-lucide="keyboard"></i>
+                            <h3>Operable</h3>
+                            <p>Interface components and navigation must be operable through different input methods.</p>
+                        </article>
+
+                        <article class="wcag-principle-card">
+                            <span class="principle-number">03</span>
+                            <i data-lucide="brain"></i>
+                            <h3>Understandable</h3>
+                            <p>Information and interface operation must be clear, predictable and understandable.</p>
+                        </article>
+
+                        <article class="wcag-principle-card">
+                            <span class="principle-number">04</span>
+                            <i data-lucide="code-2"></i>
+                            <h3>Robust</h3>
+                            <p>Content must work reliably with assistive technologies and different user agents.</p>
+                        </article>
+                    </div>
+
+                </section>
+
+                <!-- BEST PRACTICES -->
+                <section class="best-practices" id="bestPractices">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">YOUR DEVELOPMENT CHECKLIST</span>
+                            <h2>Build Accessibility Into Every Project</h2>
+                            <p>Use these essential practices while designing, developing and testing your websites.</p>
+                        </div>
+
+                        <span class="checklist-badge">
+                            <i data-lucide="shield-check"></i>
+                            DEVELOPER CHECKLIST
+                        </span>
+                    </div>
+
+                    <div class="practice-list">
+                        <div class="practice-item">
+                            <i data-lucide="check-circle"></i>
+                            <span>Provide meaningful alternative text for informative images.</span>
+                        </div>
+                        <div class="practice-item">
+                            <i data-lucide="check-circle"></i>
+                            <span>Maintain sufficient color contrast between text and backgrounds.</span>
+                        </div>
+                        <div class="practice-item">
+                            <i data-lucide="check-circle"></i>
+                            <span>Ensure every interactive element is keyboard accessible.</span>
+                        </div>
+                        <div class="practice-item">
+                            <i data-lucide="check-circle"></i>
+                            <span>Associate form controls with clear and descriptive labels.</span>
+                        </div>
+                        <div class="practice-item">
+                            <i data-lucide="check-circle"></i>
+                            <span>Use semantic HTML and logical heading structures.</span>
+                        </div>
+                        <div class="practice-item">
+                            <i data-lucide="check-circle"></i>
+                            <span>Provide visible focus indicators for interactive elements.</span>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- FINAL CTA -->
+                <section class="improvement-cta">
+                    <div>
+                        <span class="eyebrow">MAKE EVERY INTERACTION COUNT</span>
+                        <h2>Accessibility Is Not an Extra Feature. It's a Foundation.</h2>
+                        <p>Continue improving your websites and help make the digital world more inclusive for everyone.</p>
+                    </div>
+
+                    <a href="audit.html" class="hero-button">
+                        Audit a Website
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+                </section>
+
+                <footer class="dashboard-footer">
+                    <p>© 2026 AccessiCheck. Building a more inclusive digital world.</p>
+                    <span>Accessibility starts with awareness.</span>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- AI assistant panel -->
+    <aside class="assistant-panel" id="assistantPanel" aria-label="AccessiCheck assistant" hidden>
+        <div class="assistant-header">
+            <strong>Accessibility assistant</strong>
+            <button type="button" class="report-close" id="assistantClose" aria-label="Close assistant">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <p class="assistant-note">Answers cover digital accessibility topics only.</p>
+        <div class="assistant-log" id="assistantLog" aria-live="polite"></div>
+        <form class="assistant-form" id="assistantForm">
+            <input type="text" id="assistantInput" placeholder="Ask about WCAG, alt text, contrast..." maxlength="1000" autocomplete="off">
+            <button type="submit" class="btn btn-primary" id="assistantSend">Send</button>
+        </form>
+    </aside>
+
+    <script src="js/main.js"></script>
+    <script type="module" src="js/improvement.js"></script>
+    <script type="module" src="js/assistant.js"></script>
+    <script type="module">
+        import { requireSignIn } from "./js/auth.js";
+        requireSignIn();
+    </script>
+</body>
+</html>

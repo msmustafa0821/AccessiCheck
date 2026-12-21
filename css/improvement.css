@@ -1,0 +1,541 @@
+/* =========================================
+   ACCESSICHECK - IMPROVEMENT LAB
+   BACKGROUND: JET BLACK
+   TEXT: SOFT WHITE
+   ACCENT: FLAME ORANGE
+========================================= */
+
+.improvement-content {
+    max-width: 1250px;
+    margin: 0 auto;
+    background: var(--jet-black);
+    color: var(--soft-white);
+}
+
+/* Scoped so the global .eyebrow in style.css is unchanged elsewhere */
+.improvement-content .eyebrow {
+    display: inline-block;
+    color: var(--flame-orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-bottom: 12px;
+}
+
+/* HERO SECTION */
+
+.improvement-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 45px;
+    margin-bottom: 35px;
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    color: var(--soft-white);
+    overflow: hidden;
+}
+
+.hero-text {
+    max-width: 620px;
+}
+
+.hero-text h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 17px;
+    color: var(--soft-white);
+}
+
+.hero-text p {
+    color: var(--soft-white-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 19px;
+    background: var(--flame-orange);
+    color: var(--jet-black);
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.hero-button:hover {
+    background: var(--flame-orange-dark);
+    color: var(--soft-white);
+    transform: translateY(-2px);
+}
+
+.hero-button svg {
+    width: 17px;
+}
+
+/* Renamed from .hero-visual so it no longer overrides the homepage preview */
+.improvement-visual {
+    width: 230px;
+    min-width: 200px;
+    height: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-radius: 20px;
+}
+
+.improvement-visual-icon {
+    width: 105px;
+    height: 105px;
+    display: grid;
+    place-items: center;
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-radius: 50%;
+}
+
+.improvement-visual-icon svg {
+    width: 65px;
+    height: 65px;
+    color: var(--flame-orange);
+}
+
+.improvement-visual span {
+    color: var(--soft-white-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* INTRODUCTION */
+
+.improvement-intro {
+    margin-bottom: 35px;
+}
+
+.improvement-intro h2,
+.section-heading h2 {
+    color: var(--soft-white);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.improvement-intro p,
+.section-heading p {
+    color: var(--soft-white-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 22px;
+}
+
+/* MODULE GRID */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.module-card {
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 23px;
+    min-height: 245px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: 0.25s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--flame-orange);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.module-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    margin-bottom: 17px;
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    color: var(--soft-white);
+}
+
+.module-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Only .orange is accented; the other colour names in the HTML share the neutral style */
+.module-icon.orange {
+    background: var(--flame-orange);
+    border: 1px solid var(--flame-orange);
+    color: var(--jet-black);
+}
+
+.module-category {
+    color: var(--soft-white-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.module-card h3 {
+    font-size: 17px;
+    color: var(--soft-white);
+    margin-bottom: 9px;
+}
+
+.module-card p {
+    color: var(--soft-white-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.module-button {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--flame-orange);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.module-button:hover {
+    color: var(--flame-orange-dark);
+}
+
+.module-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* SOLUTION SECTION */
+
+.solution-section {
+    padding: 28px;
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    margin-bottom: 40px;
+}
+
+.solution-section[hidden] {
+    display: none;
+}
+
+.solution-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.solution-header h2 {
+    font-size: 24px;
+    color: var(--soft-white);
+    margin-bottom: 8px;
+}
+
+.solution-header p {
+    color: var(--soft-white-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.close-solution {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border-soft);
+    border-radius: 9px;
+    background: var(--jet-black);
+    color: var(--soft-white-muted);
+    cursor: pointer;
+}
+
+.close-solution:hover {
+    color: var(--flame-orange);
+    border-color: var(--flame-orange);
+}
+
+/* PROBLEM AND IMPACT */
+
+.solution-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.solution-info-card {
+    padding: 19px;
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-radius: 11px;
+    color: var(--soft-white);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.solution-info-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 9px;
+}
+
+.solution-info-heading svg {
+    width: 17px;
+    height: 17px;
+    color: var(--flame-orange);
+}
+
+.solution-label {
+    display: block;
+    color: var(--soft-white-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* CODE COMPARISON */
+
+.code-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.code-example {
+    min-width: 0;
+    border: 1px solid var(--border-soft);
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.code-example-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+/* Bad example: orange header (the one accent). Good example: outlined header */
+.bad-example .code-example-header {
+    background: var(--flame-orange);
+    color: var(--jet-black);
+}
+
+.good-example .code-example-header {
+    background: var(--jet-black);
+    color: var(--soft-white);
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.code-example-header > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.code-example-header svg {
+    width: 17px;
+    height: 17px;
+}
+
+.code-status {
+    opacity: 0.8;
+}
+
+.code-example pre {
+    padding: 19px;
+    margin: 0;
+    background: var(--jet-black);
+    color: var(--soft-white);
+    overflow-x: auto;
+    min-height: 130px;
+}
+
+.code-example code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre;
+}
+
+/* WCAG REFERENCE */
+
+.wcag-reference {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--flame-orange);
+    border-radius: 11px;
+}
+
+.wcag-reference > svg {
+    width: 21px;
+    height: 21px;
+    color: var(--flame-orange);
+    flex-shrink: 0;
+}
+
+.wcag-reference strong {
+    color: var(--soft-white);
+    font-size: 13px;
+}
+
+.wcag-reference p {
+    margin-top: 5px;
+    color: var(--soft-white-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.reference-arrow {
+    margin-left: auto;
+    color: var(--soft-white-faint);
+}
+
+/* BEST PRACTICES */
+
+.best-practices {
+    margin-bottom: 35px;
+}
+
+.practice-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.practice-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    color: var(--soft-white);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.practice-item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--flame-orange);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* FOOTER */
+
+.improvement-footer {
+    padding: 20px 0;
+    border-top: 1px solid var(--border-soft);
+    text-align: center;
+}
+
+.improvement-footer p {
+    color: var(--soft-white-muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .module-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .improvement-visual {
+        width: 190px;
+        min-width: 170px;
+    }
+}
+
+@media (max-width: 700px) {
+    .improvement-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px;
+    }
+
+    .improvement-visual {
+        width: 100%;
+        height: 150px;
+    }
+
+    .module-grid,
+    .solution-info-grid,
+    .code-comparison,
+    .practice-list {
+        grid-template-columns: 1fr;
+    }
+
+    .solution-section {
+        padding: 19px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .module-card,
+    .hero-button {
+        transition: none;
+    }
+}

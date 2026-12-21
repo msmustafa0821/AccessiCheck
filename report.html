@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("accessiCheckTheme")||"dark"}catch(e){}</script>
+    <meta name="description" content="View and manage saved AccessiCheck accessibility audit reports.">
+    <title>Audit Reports | AccessiCheck</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/report.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dashboard-page report-page" data-page="reports">
+     <script type="module">
+    import { requireSignIn } from "./js/auth.js";
+    requireSignIn();
+    </script>
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="index.html" class="brand sidebar-brand">
+                <div class="brand-icon"><i data-lucide="accessibility"></i></div>
+                <span>Accessi<span class="brand-highlight">Check</span></span>
+            </a>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a href="dashboard.html" class="sidebar-link">
+                    <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                </a>
+
+                <a href="websites.html" class="sidebar-link">
+                    <i data-lucide="globe"></i><span>Websites</span>
+                </a>
+
+                <a href="audit.html" class="sidebar-link">
+                    <i data-lucide="scan-search"></i><span>New Audit</span>
+                </a>
+
+                <a href="report.html" class="sidebar-link active">
+                    <i data-lucide="file-chart-column"></i><span>Audit Reports</span>
+                </a>
+
+                <a href="improvement.html" class="sidebar-link">
+                    <i data-lucide="accessibility"></i><span>Improvement Lab</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-label">RESOURCES</div>
+
+            <nav class="sidebar-nav">
+                <a href="about.html" class="sidebar-link">
+                    <i data-lucide="info"></i><span>Learn More</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-footer">
+                    <div class="sidebar-footer-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <div>
+                        <strong>Accessibility First</strong>
+                        <small>Building inclusive experiences</small>
+                    </div>
+                </div>
+
+                <a href="index.html" class="sidebar-link">
+                    <i data-lucide="house"></i><span>Back to Home</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" aria-expanded="false">
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <div class="breadcrumb">
+                        <span>Workspace</span>
+                        <i data-lucide="chevron-right"></i>
+                        <strong>Audit Reports</strong>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="topbar-status">
+                        <span class="status-dot"></span>
+                        Report Management
+                    </span>
+                </div>
+            </header>
+
+            <div class="dashboard-content report-content">
+
+                <section class="page-heading">
+                    <div>
+                        <span class="eyebrow">EVALUATION HISTORY</span>
+                        <h1>Audit Reports</h1>
+                        <p>Review previous accessibility evaluations and their findings.</p>
+                    </div>
+
+                    <a href="audit.html" class="btn btn-primary">
+                        <i data-lucide="plus"></i>
+                        New Audit
+                    </a>
+                </section>
+
+                <!-- Report statistics -->
+                <section class="report-stats">
+
+                    <article class="report-stat-card">
+                        <span>Total Audits</span>
+                        <strong id="reportTotalAudits">0</strong>
+                        <small>Saved evaluations</small>
+                    </article>
+
+                    <article class="report-stat-card">
+                        <span>Websites Evaluated</span>
+                        <strong id="reportTotalWebsites">0</strong>
+                        <small>Unique websites</small>
+                    </article>
+
+                    <article class="report-stat-card">
+                        <span>Average Score</span>
+                        <strong id="reportAverageScore">--</strong>
+                        <small>Based on available scores</small>
+                    </article>
+
+                    <article class="report-stat-card">
+                        <span>Total Failed Checks</span>
+                        <strong id="reportTotalIssues">0</strong>
+                        <small>Across saved audits</small>
+                    </article>
+
+                </section>
+
+                <!-- Evaluation history -->
+                <section class="report-history-section">
+
+                    <div class="report-section-heading">
+                        <div>
+                            <h2>Evaluation History</h2>
+                            <p>Select a report to inspect its accessibility findings.</p>
+                        </div>
+
+                        <input
+                            type="search"
+                            id="reportSearch"
+                            placeholder="Search websites..."
+                            aria-label="Search audit reports"
+                        >
+                    </div>
+
+                    <div class="report-table-wrapper">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Website</th>
+                                    <th>Date</th>
+                                    <th>Device</th>
+                                    <th>Score</th>
+                                    <th>Failed</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="reportHistoryTable">
+                                <tr>
+                                    <td colspan="6">Loading audit history...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="reportEmptyState" class="report-empty-state" hidden>
+                        <i data-lucide="file-search"></i>
+                        <h3>No audit reports found</h3>
+                        <p>Run an accessibility audit to create your first report.</p>
+                        <a href="audit.html" class="btn btn-primary">Start an Audit</a>
+                    </div>
+
+                </section>
+
+                <!-- Detailed report -->
+                <section id="detailedReport" class="detailed-report" hidden>
+
+                    <div class="report-detail-heading">
+                        <div>
+                            <span class="eyebrow">AUDIT DETAILS</span>
+                            <h2>Detailed Accessibility Report</h2>
+                            <p id="detailWebsite"></p>
+                        </div>
+
+                        <div class="report-detail-actions">
+                            <button id="downloadPDF" class="btn btn-primary" type="button">
+                                <i data-lucide="download"></i>
+                                Download PDF
+                            </button>
+
+                            <button id="closeDetailedReport" class="report-close" type="button" aria-label="Close detailed report">
+                                <i data-lucide="x"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-detail-stats">
+                        <article>
+                            <span>Accessibility Score</span>
+                            <strong id="detailScore">--</strong>
+                        </article>
+
+                        <article>
+                            <span>Passed Checks</span>
+                            <strong id="detailPassed">0</strong>
+                        </article>
+
+                        <article>
+                            <span>Failed Checks</span>
+                            <strong id="detailFailed">0</strong>
+                        </article>
+
+                        <article>
+                            <span>Manual Reviews</span>
+                            <strong id="detailManual">0</strong>
+                        </article>
+                    </div>
+
+                    <div class="report-detail-meta">
+                        <p><strong>Audit Date:</strong> <span id="detailDate">--</span></p>
+                        <p><strong>Device:</strong> <span id="detailStrategy">--</span></p>
+                    </div>
+
+                    <div class="report-findings">
+                        <h3>Failed Accessibility Checks</h3>
+                        <div id="detailIssues"></div>
+                    </div>
+
+                    <div class="report-findings">
+                        <h3>Manual Verification</h3>
+                        <div id="detailManualChecks"></div>
+                    </div>
+
+                    <div class="report-disclaimer">
+                        Automated Lighthouse results do not constitute WCAG certification.
+                        Manual accessibility testing is also necessary.
+                    </div>
+
+                    <div class="sidebar-footer-wrap">
+    <button type="button" class="sidebar-footer sidebar-footer-btn" id="principlesToggle" aria-expanded="false" aria-controls="principlesPanel">
+        <div class="sidebar-footer-icon">
+            <i data-lucide="shield-check"></i>
+        </div>
+        <div>
+            <strong>Accessibility First</strong>
+            <small>Building inclusive experiences</small>
+        </div>
+        <i data-lucide="chevron-down" class="sidebar-footer-chevron"></i>
+    </button>
+
+    <div class="sidebar-footer-panel" id="principlesPanel" hidden>
+        <p>AccessiCheck follows the four WCAG principles: content must be Perceivable, Operable, Understandable and Robust.</p>
+        <a href="about.html">Learn how we evaluate <i data-lucide="arrow-up-right"></i></a>
+    </div>
+</div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    <p>© 2026 AccessiCheck. Digital accessibility for everyone.</p>
+                    <span>WCAG 2.2 evaluation framework</span>
+                </footer>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- PDF generation library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="js/main.js"></script>
+    <script src="js/report.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* =====================================
+   ACCESSICHECK - LOGIN PAGE
+===================================== */
+
+.login-main {
+    min-height: calc(100vh - 82px - 90px);
+    display: grid;
+    place-items: center;
+    padding: 50px 0;
+}
+
+.login-card {
+    width: min(440px, 92%);
+    padding: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.login-card h1 {
+    font-size: 26px;
+    margin: 12px 0 8px;
+    color: var(--soft-white);
+}
+
+.login-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.login-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--jet-black);
+}
+
+.login-tab {
+    padding: 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-tab.active {
+    background: var(--flame-orange);
+    color: #111111;
+}
+
+#authForm input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    font-size: 14px;
+}
+
+.login-submit {
+    width: 100%;
+    margin-top: 6px;
+    min-height: 48px;
+}
+
+.login-error {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border: 1px solid var(--flame-orange);
+    border-radius: 9px;
+    color: var(--soft-white);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.login-google {
+    width: 100%;
+    min-height: 46px;
+}
+
+.login-google svg {
+    width: 18px;
+    height: 18px;
+}
+
+.login-card .form-group[hidden],
+.login-error[hidden] {
+    display: none;
+}
+/* Sign-out button in the sidebar */
+.sign-out-link {
+    width: 100%;
+    background: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-align: left;
+}
+
+.sign-out-link[hidden] {
+    display: none;
+}

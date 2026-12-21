@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Run accessibility evaluations on public websites using Lighthouse and WCAG guidance.">
+    <title>New Accessibility Audit | AccessiCheck</title>
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("accessiCheckTheme")||"dark"}catch(e){}</script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/audit.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dashboard-page audit-page" data-page="audit">
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="index.html" class="brand sidebar-brand">
+                <div class="brand-icon"><i data-lucide="accessibility"></i></div>
+                <span>Accessi<span class="brand-highlight">Check</span></span>
+            </a>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a href="dashboard.html" class="sidebar-link">
+                    <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                </a>
+
+                <a href="websites.html" class="sidebar-link">
+                    <i data-lucide="globe"></i><span>Websites</span>
+                </a>
+
+                <a href="audit.html" class="sidebar-link active">
+                    <i data-lucide="scan-search"></i><span>New Audit</span>
+                </a>
+
+                <a href="report.html" class="sidebar-link">
+                    <i data-lucide="file-chart-column"></i><span>Audit Reports</span>
+                </a>
+
+                <a href="improvement.html" class="sidebar-link">
+                    <i data-lucide="accessibility"></i><span>Improvement Lab</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-label">RESOURCES</div>
+
+            <nav class="sidebar-nav">
+                <a href="about.html" class="sidebar-link">
+                    <i data-lucide="info"></i><span>Learn More</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-footer-wrap">
+                    <button type="button" class="sidebar-footer sidebar-footer-btn" id="principlesToggle" aria-expanded="false" aria-controls="principlesPanel">
+                        <div class="sidebar-footer-icon">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                        <div>
+                            <strong>Accessibility First</strong>
+                            <small>Building inclusive experiences</small>
+                        </div>
+                        <i data-lucide="chevron-down" class="sidebar-footer-chevron"></i>
+                    </button>
+
+                    <div class="sidebar-footer-panel" id="principlesPanel" hidden>
+                        <p>AccessiCheck follows the four WCAG principles: content must be Perceivable, Operable, Understandable and Robust.</p>
+                        <a href="about.html">Learn how we evaluate <i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                </div>
+
+                <a href="index.html" class="sidebar-link">
+                    <i data-lucide="house"></i><span>Back to Home</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" aria-expanded="false">
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <div class="breadcrumb">
+                        <span>Workspace</span>
+                        <i data-lucide="chevron-right"></i>
+                        <strong>New Audit</strong>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" class="btn btn-outline" id="assistantToggle" aria-expanded="false" aria-controls="assistantPanel">
+                        <i data-lucide="message-circle"></i>
+                        Ask AccessiCheck
+                    </button>
+                    <span class="topbar-status">
+                        <span class="status-dot"></span>
+                        Accessibility Evaluation
+                    </span>
+                </div>
+            </header>
+
+            <div class="dashboard-content audit-content">
+
+                <section class="page-heading">
+                    <div>
+                        <span class="eyebrow">ACCESSIBILITY TESTING</span>
+                        <h1>New Accessibility Audit</h1>
+                        <p>Evaluate public websites and identify accessibility barriers.</p>
+                    </div>
+                </section>
+
+                <!-- Audit form -->
+                <section class="audit-panel">
+
+                    <div class="audit-panel-heading">
+                        <div class="audit-heading-icon">
+                            <i data-lucide="scan-search"></i>
+                        </div>
+                        <div>
+                            <h2>Start a website evaluation</h2>
+                            <p>Enter a public website URL to begin an automated audit.</p>
+                        </div>
+                    </div>
+
+                    <form id="auditForm">
+
+                        <div class="form-group">
+                            <label for="websiteUrl">Website URL</label>
+
+                            <div class="url-input-wrapper">
+                                <i data-lucide="globe"></i>
+                                <input
+                                    type="url"
+                                    id="websiteUrl"
+                                    placeholder="https://www.india.gov.in/"
+                                    autocomplete="url"
+                                    required
+                                >
+                            </div>
+
+                            <small>Enter the full public website URL, including https://</small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="auditStrategy">Device strategy</label>
+                                <select id="auditStrategy">
+                                    <option value="desktop">Desktop</option>
+                                    <option value="mobile">Mobile</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="auditStandard">Evaluation reference</label>
+                                <select id="auditStandard">
+                                    <option value="WCAG21AA">WCAG 2.1 Level AA</option>
+                                    <option value="WCAG22AA">WCAG 2.2 Level AA</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="audit-info-note">
+                            <i data-lucide="info"></i>
+                            <p>
+                                Lighthouse provides automated accessibility checks.
+                                The selected WCAG reference is used to organize the
+                                evaluation; this does not mean every criterion is tested.
+                            </p>
+                        </div>
+
+                        <button type="submit" class="btn audit-submit" id="startAuditBtn">
+                            <i data-lucide="play"></i>
+                            Start Accessibility Audit
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <!-- Loading -->
+                <section class="audit-loading" id="auditLoading" hidden>
+                    <div class="loading-spinner"></div>
+                    <h3>Evaluating website accessibility...</h3>
+                    <p>This may take a little while. Please keep this page open.</p>
+                </section>
+
+                <!-- Error -->
+                <div class="audit-error" id="auditError" role="alert" hidden></div>
+
+                <!-- Results -->
+                <section class="audit-results" id="auditResults" hidden>
+
+                    <div class="results-heading">
+                        <div>
+                            <span class="eyebrow">EVALUATION COMPLETE</span>
+                            <h2>Accessibility Audit Results</h2>
+                            <p id="resultWebsite"></p>
+                        </div>
+
+                        <button type="button" class="btn-secondary" id="newAuditBtn">
+                            <i data-lucide="refresh-cw"></i>
+                            New Audit
+                        </button>
+                    </div>
+
+                    <div class="results-score-grid">
+
+                        <article class="result-score-card">
+                            <span class="result-card-label">Accessibility Score</span>
+
+                            <div class="score-circle" id="scoreCircle">
+                                <div>
+                                    <strong id="accessibilityScore">--</strong>
+                                    <span>/100</span>
+                                </div>
+                            </div>
+
+                            <p id="scoreDescription">Evaluation score</p>
+                        </article>
+
+                        <article class="result-stat-card">
+                            <div class="result-stat-icon danger">
+                                <i data-lucide="alert-circle"></i>
+                            </div>
+                            <span>Failed checks</span>
+                            <strong id="failedCount">0</strong>
+                            <small>Automated checks that did not pass</small>
+                        </article>
+
+                        <article class="result-stat-card">
+                            <div class="result-stat-icon success">
+                                <i data-lucide="check-circle"></i>
+                            </div>
+                            <span>Passed checks</span>
+                            <strong id="passedCount">0</strong>
+                            <small>Automated checks that passed</small>
+                        </article>
+
+                        <article class="result-stat-card">
+                            <div class="result-stat-icon warning">
+                                <i data-lucide="clipboard-check"></i>
+                            </div>
+                            <span>Manual reviews</span>
+                            <strong id="manualCount">0</strong>
+                            <small>Checks requiring human verification</small>
+                        </article>
+
+                    </div>
+
+                    <div class="results-section">
+
+                        <div class="results-section-heading">
+                            <div>
+                                <h3>Detected accessibility issues</h3>
+                                <p>Review failed checks and their recommended fixes.</p>
+                            </div>
+
+                            <select id="issueFilter" aria-label="Filter accessibility issues">
+                                <option value="all">All failed checks</option>
+                                <option value="binary">Binary checks</option>
+                                <option value="numeric">Numeric checks</option>
+                            </select>
+                        </div>
+
+                        <div id="issuesList" class="issues-list"></div>
+                    </div>
+
+                    <div class="results-section manual-section">
+                        <div class="results-section-heading">
+                            <div>
+                                <h3>Manual verification required</h3>
+                                <p>Some accessibility requirements cannot be reliably evaluated automatically.</p>
+                            </div>
+                        </div>
+
+                        <div id="manualList" class="manual-list"></div>
+                    </div>
+
+                    <div class="audit-disclaimer">
+                        <i data-lucide="shield-alert"></i>
+                        <div>
+                            <strong>Important: Automated evaluation is not WCAG certification.</strong>
+                            <p>
+                                These results are based on Lighthouse automated audits.
+                                A complete accessibility assessment also requires keyboard,
+                                screen reader, visual, and human usability testing.
+                            </p>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Introductory help -->
+                <section class="audit-help" id="auditHelp">
+
+                    <div class="help-heading">
+                        <i data-lucide="lightbulb"></i>
+                        <h3>What does AccessiCheck evaluate?</h3>
+                    </div>
+
+                    <div class="help-grid">
+                        <article>
+                            <i data-lucide="image"></i>
+                            <h4>Images and alternatives</h4>
+                            <p>Checks whether images have appropriate text alternatives.</p>
+                        </article>
+
+                        <article>
+                            <i data-lucide="type"></i>
+                            <h4>Text and structure</h4>
+                            <p>Checks headings, page titles, and document structure.</p>
+                        </article>
+
+                        <article>
+                            <i data-lucide="contrast"></i>
+                            <h4>Color and contrast</h4>
+                            <p>Identifies certain text and background contrast issues.</p>
+                        </article>
+
+                        <article>
+                            <i data-lucide="keyboard"></i>
+                            <h4>Keyboard accessibility</h4>
+                            <p>Some keyboard and interaction requirements need manual testing.</p>
+                        </article>
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    <p>© 2026 AccessiCheck. Digital accessibility for everyone.</p>
+                    <span>WCAG 2.2 evaluation framework</span>
+                </footer>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- AI assistant panel -->
+    <aside class="assistant-panel" id="assistantPanel" aria-label="AccessiCheck assistant" hidden>
+        <div class="assistant-header">
+            <strong>Accessibility assistant</strong>
+            <button type="button" class="report-close" id="assistantClose" aria-label="Close assistant">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <p class="assistant-note">Answers cover digital accessibility topics only.</p>
+        <div class="assistant-log" id="assistantLog" aria-live="polite"></div>
+        <form class="assistant-form" id="assistantForm">
+            <input type="text" id="assistantInput" placeholder="Ask about WCAG, alt text, contrast..." maxlength="1000" autocomplete="off">
+            <button type="submit" class="btn btn-primary" id="assistantSend">Send</button>
+        </form>
+    </aside>
+
+    <script src="js/main.js"></script>
+    <script type="module" src="js/audit.js"></script>
+    <script type="module" src="js/assistant.js"></script>
+    <script type="module">
+        import { requireSignIn } from "./js/auth.js";
+        requireSignIn();
+    </script>
+</body>
+</html>

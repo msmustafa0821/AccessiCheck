@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("accessiCheckTheme")||"dark"}catch(e){}</script>
+    <meta name="description" content="Explore Indian government and public-service websites selected for accessibility evaluation.">
+    <title>Website Directory | AccessiCheck</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dashboard-page" data-page="websites">
+    <script type="module">
+    import { requireSignIn } from "./js/auth.js";
+    requireSignIn();
+    </script>
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="index.html" class="brand sidebar-brand">
+                <div class="brand-icon"><i data-lucide="accessibility"></i></div>
+                <span>Accessi<span class="brand-highlight">Check</span></span>
+            </a>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a href="dashboard.html" class="sidebar-link">
+                    <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                </a>
+
+                <a href="websites.html" class="sidebar-link active">
+                    <i data-lucide="globe"></i><span>Websites</span>
+                </a>
+
+                <a href="audit.html" class="sidebar-link">
+                    <i data-lucide="scan-search"></i><span>New Audit</span>
+                </a>
+
+                <a href="report.html" class="sidebar-link">
+                    <i data-lucide="file-chart-column"></i><span>Audit Reports</span>
+                </a>
+
+                <a href="improvement.html" class="sidebar-link">
+                    <i data-lucide="accessibility"></i><span>Improvement Lab</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-label">ANALYTICS</div>
+
+            <nav class="sidebar-nav">
+                <a href="websites.html" class="sidebar-link">
+                    <i data-lucide="chart-no-axes-combined"></i><span>Website Comparison</span>
+                </a>
+                <a href="report.html" class="sidebar-link">
+                    <i data-lucide="lightbulb"></i><span>Recommendations</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <div class="help-icon"><i data-lucide="life-buoy"></i></div>
+                    <strong>Need help?</strong>
+                    <p>Learn about accessibility evaluation.</p>
+                    <a href="about.html">Learn more <i data-lucide="arrow-up-right"></i></a>
+                </div>
+
+                <a href="index.html" class="sidebar-link">
+                    <i data-lucide="house"></i><span>Back to Home</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" aria-expanded="false">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>AccessiCheck</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong>Website Directory</strong>
+                </div>
+
+                <div class="topbar-actions">
+                    <a href="audit.html" class="btn btn-primary">
+                        <i data-lucide="plus"></i> New Audit
+                    </a>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+
+                <!-- Heading -->
+                <section class="dashboard-heading">
+                    <div>
+                        <span class="eyebrow">PUBLIC SERVICE DIRECTORY</span>
+                        <h1>Government Websites</h1>
+                        <p>Explore public-service websites selected for accessibility evaluation.</p>
+                    </div>
+
+                    <span class="directory-count">
+                        <i data-lucide="globe"></i>
+                        <strong id="websiteCount">10</strong> Websites
+                    </span>
+                </section>
+
+                <!-- Summary -->
+                <section class="directory-summary">
+                    <div class="directory-summary-card">
+                        <i data-lucide="building-2"></i>
+                        <div><strong>10</strong><span>Selected websites</span></div>
+                    </div>
+
+                    <div class="directory-summary-card">
+                        <i data-lucide="scan-search"></i>
+                        <div><strong>0</strong><span>Verified audits</span></div>
+                    </div>
+
+                    <div class="directory-summary-card">
+                        <i data-lucide="target"></i>
+                        <div><strong>AA</strong><span>Target conformance level</span></div>
+                    </div>
+                </section>
+
+                <!-- Search and filters -->
+                <section class="directory-controls">
+
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <label class="sr-only" for="websiteSearch">Search websites</label>
+                        <input type="search" id="websiteSearch" placeholder="Search by website name or category...">
+                    </div>
+
+                    <div class="filter-controls">
+                        <label class="sr-only" for="categoryFilter">Filter by category</label>
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="National Portal">National Portal</option>
+                            <option value="Identity Services">Identity Services</option>
+                            <option value="Tax Services">Tax Services</option>
+                            <option value="Passport Services">Passport Services</option>
+                            <option value="Citizen Engagement">Citizen Engagement</option>
+                            <option value="Digital Documents">Digital Documents</option>
+                            <option value="Election Services">Election Services</option>
+                            <option value="Employment">Employment</option>
+                            <option value="Social Security">Social Security</option>
+                            <option value="Transport">Transport</option>
+                        </select>
+
+                        <button class="btn btn-outline" id="resetFilters">
+                            <i data-lucide="rotate-ccw"></i> Reset
+                        </button>
+                    </div>
+
+                </section>
+
+                <!-- Websites -->
+                <section class="website-directory-section">
+
+                    <div class="directory-heading">
+                        <h2>Selected Websites</h2>
+                        <span id="resultCount">Showing 10 websites</span>
+                    </div>
+
+                    <div class="website-grid" id="websiteGrid">
+                        <div class="empty-message">Loading website directory...</div>
+                    </div>
+
+                    <div class="no-results" id="noResults" hidden>
+                        <i data-lucide="search-x"></i>
+                        <h3>No websites found</h3>
+                        <p>Try changing your search or category filter.</p>
+                    </div>
+
+                </section>
+
+                <!-- Note -->
+                <div class="evaluation-note">
+                    <i data-lucide="info"></i>
+                    <div>
+                        <strong>Evaluation transparency</strong>
+                        <p>Listing a website does not mean it has been audited. Accessibility scores and findings will be shown only after evaluation. Automated checks alone cannot establish full WCAG conformance.</p>
+                    </div>
+                </div>
+
+                <footer class="dashboard-footer">
+                    <p>© 2026 AccessiCheck. Digital accessibility for everyone.</p>
+                    <span>WCAG 2.2 evaluation framework</span>
+                </footer>
+                <div class="sidebar-footer-wrap">
+    <button type="button" class="sidebar-footer sidebar-footer-btn" id="principlesToggle" aria-expanded="false" aria-controls="principlesPanel">
+        <div class="sidebar-footer-icon">
+            <i data-lucide="shield-check"></i>
+        </div>
+        <div>
+            <strong>Accessibility First</strong>
+            <small>Building inclusive experiences</small>
+        </div>
+        <i data-lucide="chevron-down" class="sidebar-footer-chevron"></i>
+    </button>
+
+    <div class="sidebar-footer-panel" id="principlesPanel" hidden>
+        <p>AccessiCheck follows the four WCAG principles: content must be Perceivable, Operable, Understandable and Robust.</p>
+        <a href="about.html">Learn how we evaluate <i data-lucide="arrow-up-right"></i></a>
+    </div>
+</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

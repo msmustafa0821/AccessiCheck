@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("accessiCheckTheme")||"dark"}catch(e){}</script>
+    <meta name="description" content="AccessiCheck evaluates and improves digital accessibility across public websites.">
+    <title>AccessiCheck | Digital Accessibility Platform</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">
+                <i data-lucide="accessibility"></i>
+            </div>
+            <span>Accessi<span class="brand-highlight">Check</span></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html" class="active">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="websites.html">Websites</a>
+            <a href="improvement.html">Improvement Lab</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="dashboard.html" class="btn btn-outline">Dashboard</a>
+            <a href="audit.html" class="btn btn-primary">Start Audit <i data-lucide="arrow-up-right"></i></a>
+        </div>
+
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i data-lucide="menu"></i>
+        </button>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero section-container">
+
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    DIGITAL ACCESSIBILITY INTELLIGENCE
+                </div>
+
+                <h1>
+                    Making the Digital World
+                    <span class="gradient-text">Accessible to Everyone.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Evaluate public websites, identify accessibility barriers,
+                    and discover actionable improvements using WCAG guidelines.
+                    Because digital services should work for everyone.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="audit.html" class="btn btn-primary btn-large">
+                        Evaluate a Website
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                    <a href="dashboard.html" class="btn btn-outline btn-large">
+                        Explore Dashboard
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <span>Built around WCAG 2.2 accessibility principles</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Preview -->
+            <div class="hero-visual">
+                <div class="preview-window">
+
+                    <div class="preview-header">
+                        <div class="window-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span>Accessibility Overview</span>
+                        <i data-lucide="more-horizontal"></i>
+                    </div>
+
+                    <div class="preview-body">
+
+                        <div class="preview-label">OVERALL ACCESSIBILITY SCORE</div>
+
+                        <div class="score-display">
+                            <div class="score-circle">
+                                <div>
+                                    <strong>76</strong>
+                                    <small>/100</small>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="score-status">Needs improvement</span>
+                                <p>Illustrative demo score</p>
+                            </div>
+                        </div>
+
+                        <div class="preview-divider"></div>
+
+                        <div class="preview-stats">
+                            <div>
+                                <span class="stat-icon blue"><i data-lucide="globe"></i></span>
+                                <strong>10+</strong>
+                                <small>Websites</small>
+                            </div>
+
+                            <div>
+                                <span class="stat-icon orange"><i data-lucide="alert-circle"></i></span>
+                                <strong>--</strong>
+                                <small>Issues</small>
+                            </div>
+
+                            <div>
+                                <span class="stat-icon green"><i data-lucide="check-circle"></i></span>
+                                <strong>--</strong>
+                                <small>Improvements</small>
+                            </div>
+                        </div>
+
+                        <div class="preview-divider"></div>
+
+                        <div class="preview-bottom">
+                            <div>
+                                <strong>WCAG Evaluation</strong>
+                                <small>Four accessibility principles</small>
+                            </div>
+                            <span class="mini-badge">WCAG 2.2</span>
+                        </div>
+
+                        <div class="mini-bars">
+                            <div><span>Perceivable</span><div class="bar"><span style="width:80%"></span></div></div>
+                            <div><span>Operable</span><div class="bar"><span style="width:65%"></span></div></div>
+                            <div><span>Understandable</span><div class="bar"><span style="width:90%"></span></div></div>
+                            <div><span>Robust</span><div class="bar"><span style="width:72%"></span></div></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="floating-card">
+                    <i data-lucide="accessibility"></i>
+                    <div>
+                        <strong>Accessibility First</strong>
+                        <small>Design for everyone</small>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-section section-container">
+            <div class="stat-item">
+                <h2>10+</h2>
+                <p>Target Public Websites</p>
+            </div>
+
+            <div class="stat-item">
+                <h2>WCAG 2.2</h2>
+                <p>Evaluation Standard</p>
+            </div>
+
+            <div class="stat-item">
+                <h2>4</h2>
+                <p>Accessibility Principles</p>
+            </div>
+
+            <div class="stat-item">
+                <h2>100%</h2>
+                <p>Inclusive Design Goal</p>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features-section section-container">
+
+            <div class="section-heading">
+                <span class="eyebrow">WHAT WE OFFER</span>
+                <h2>Everything You Need to Improve Accessibility</h2>
+                <p>From detecting accessibility issues to demonstrating practical improvements.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon blue-bg">
+                        <i data-lucide="scan-search"></i>
+                    </div>
+                    <h3>Website Evaluation</h3>
+                    <p>Evaluate public-service websites and identify accessibility barriers using automated and manual checks.</p>
+                    <a href="audit.html">Start evaluating <i data-lucide="arrow-up-right"></i></a>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon purple-bg">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </div>
+                    <h3>Detailed Audit Reports</h3>
+                    <p>Understand accessibility scores, violations, severity levels and WCAG success criteria.</p>
+                    <a href="dashboard.html">View dashboard <i data-lucide="arrow-up-right"></i></a>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon orange-bg">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+                    <h3>Smart Recommendations</h3>
+                    <p>Get actionable suggestions and code examples to resolve accessibility issues.</p>
+                    <a href="report.html">Explore reports <i data-lucide="arrow-up-right"></i></a>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon green-bg">
+                        <i data-lucide="accessibility"></i>
+                    </div>
+                    <h3>Improvement Lab</h3>
+                    <p>Experience the difference between inaccessible and improved public-service interfaces.</p>
+                    <a href="improvement.html">Explore improvements <i data-lucide="arrow-up-right"></i></a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- WCAG Section -->
+        <section class="wcag-section">
+            <div class="section-container wcag-content">
+
+                <div class="wcag-intro">
+                    <span class="eyebrow">ACCESSIBILITY FRAMEWORK</span>
+                    <h2>Built on the Four Principles of WCAG</h2>
+                    <p>
+                        Web Content Accessibility Guidelines provide the foundation
+                        for making digital content accessible to people with disabilities.
+                    </p>
+                    <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        Explore WCAG Guidelines
+                        <i data-lucide="external-link"></i>
+                    </a>
+                </div>
+
+                <div class="wcag-grid">
+
+                    <div class="wcag-card">
+                        <i data-lucide="eye"></i>
+                        <h3>Perceivable</h3>
+                        <p>Information must be presented in ways users can perceive.</p>
+                    </div>
+
+                    <div class="wcag-card">
+                        <i data-lucide="keyboard"></i>
+                        <h3>Operable</h3>
+                        <p>Interface components must be usable through different inputs.</p>
+                    </div>
+
+                    <div class="wcag-card">
+                        <i data-lucide="book-open"></i>
+                        <h3>Understandable</h3>
+                        <p>Information and interface operation must be understandable.</p>
+                    </div>
+
+                    <div class="wcag-card">
+                        <i data-lucide="code"></i>
+                        <h3>Robust</h3>
+                        <p>Content must work with different assistive technologies.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section section-container">
+            <div class="cta-card">
+                <div>
+                    <span class="eyebrow">TAKE THE FIRST STEP</span>
+                    <h2>Let's Make Public Websites Accessible.</h2>
+                    <p>Start evaluating websites and discover opportunities for improvement.</p>
+                </div>
+
+                <a href="audit.html" class="btn btn-white btn-large">
+                    Start Your First Audit
+                    <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="section-container footer-content">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="accessibility"></i>
+                </div>
+                <span>Accessi<span class="brand-highlight">Check</span></span>
+            </a>
+
+            <p>Building a more inclusive digital world.</p>
+
+            <p class="copyright">
+                © 2026 AccessiCheck. Accessibility for everyone.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

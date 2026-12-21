@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("accessiCheckTheme")||"dark"}catch(e){}</script>
+    <meta name="description" content="Learn about AccessiCheck, a platform for evaluating and improving digital accessibility.">
+    <title>About | AccessiCheck</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand">
+        <div class="brand-icon"><i data-lucide="accessibility"></i></div>
+        <span>Accessi<span class="brand-highlight">Check</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="websites.html">Websites</a>
+        <a href="improvement.html">Improvement Lab</a>
+        <a href="about.html" class="active">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-outline">Dashboard</a>
+        <a href="audit.html" class="btn btn-primary">
+            Start Audit <i data-lucide="arrow-up-right"></i>
+        </a>
+    </div>
+
+    <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i data-lucide="menu"></i>
+    </button>
+</header>
+
+<main>
+
+    <section class="about-hero section-container">
+        <span class="eyebrow">ABOUT ACCESSICHECK</span>
+
+        <h1>
+            Accessibility is not a feature.
+            <span class="gradient-text">It's a necessity.</span>
+        </h1>
+
+        <p>
+            AccessiCheck is a digital accessibility evaluation platform
+            designed to help identify accessibility barriers across public
+            websites and provide practical recommendations for improvement.
+        </p>
+    </section>
+
+    <section class="about-section section-container">
+        <span class="eyebrow">OUR PURPOSE</span>
+        <h2>Why AccessiCheck?</h2>
+
+        <p>
+            Millions of people depend on public websites to access essential
+            information and digital services. However, inaccessible interfaces,
+            poor colour contrast, missing alternative text and keyboard
+            navigation barriers can prevent people from using these services.
+        </p>
+
+        <p>
+            AccessiCheck aims to make these barriers easier to identify and
+            understand by combining automated accessibility evaluation,
+            audit reports and practical improvement examples.
+        </p>
+
+        <div class="about-grid">
+
+            <article class="about-card">
+                <div class="about-icon"><i data-lucide="target"></i></div>
+                <h3>Our Mission</h3>
+                <p>
+                    Encourage inclusive digital experiences by helping website
+                    developers and administrators understand and improve
+                    accessibility.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-icon"><i data-lucide="eye"></i></div>
+                <h3>Our Vision</h3>
+                <p>
+                    Contribute towards a digital environment where public
+                    information and services are more accessible to everyone.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-icon"><i data-lucide="search-check"></i></div>
+                <h3>Identify Barriers</h3>
+                <p>
+                    Evaluate websites to identify potential accessibility
+                    problems and highlight areas that need attention.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-icon"><i data-lucide="lightbulb"></i></div>
+                <h3>Promote Improvement</h3>
+                <p>
+                    Demonstrate better implementation practices through
+                    recommendations and accessible code examples.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="about-section section-container">
+        <span class="eyebrow">PLATFORM WORKFLOW</span>
+        <h2>How AccessiCheck Works</h2>
+
+        <p>
+            The platform follows a simple workflow to help users evaluate
+            websites and understand their accessibility performance.
+        </p>
+
+        <div class="about-workflow">
+
+            <article class="workflow-card">
+                <span class="workflow-number">STEP 01</span>
+                <h3>Enter Website</h3>
+                <p>Provide the URL of the public website you want to evaluate.</p>
+            </article>
+
+            <article class="workflow-card">
+                <span class="workflow-number">STEP 02</span>
+                <h3>Run Audit</h3>
+                <p>Run an automated Lighthouse accessibility evaluation.</p>
+            </article>
+
+            <article class="workflow-card">
+                <span class="workflow-number">STEP 03</span>
+                <h3>Review Results</h3>
+                <p>Explore accessibility scores, findings and saved reports.</p>
+            </article>
+
+            <article class="workflow-card">
+                <span class="workflow-number">STEP 04</span>
+                <h3>Improve Website</h3>
+                <p>Use recommendations and code examples to understand improvements.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="about-section section-container">
+        <span class="eyebrow">ACCESSIBILITY STANDARD</span>
+        <h2>Guided by WCAG 2.2</h2>
+
+        <p>
+            AccessiCheck uses the Web Content Accessibility Guidelines (WCAG)
+            as a reference framework. WCAG is organized around four fundamental
+            principles known as POUR.
+        </p>
+
+        <div class="about-grid">
+
+            <article class="about-card">
+                <div class="about-icon"><i data-lucide="eye"></i></div>
+                <h3>Perceivable</h3>
+                <p>Information and interface elements must be presented in ways users can perceive.</p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-icon"><i data-lucide="keyboard"></i></div>
+                <h3>Operable</h3>
+                <p>Interface components and navigation must be usable by different input methods.</p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-icon"><i data-lucide="book-open"></i></div>
+                <h3>Understandable</h3>
+                <p>Information and interface operation must be clear and understandable.</p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-icon"><i data-lucide="code"></i></div>
+                <h3>Robust</h3>
+                <p>Content should work reliably with browsers and assistive technologies.</p>
+            </article>
+
+        </div>
+
+        <p class="about-link-row">
+            <a href="https://www.w3.org/WAI/standards-guidelines/wcag/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-outline">
+                Read Official WCAG Guidelines
+                <i data-lucide="external-link"></i>
+            </a>
+        </p>
+    </section>
+
+    <section class="technology-section">
+        <div class="section-container">
+            <span class="eyebrow">UNDER THE HOOD</span>
+            <h2>Technologies Used</h2>
+
+            <p>
+                AccessiCheck is developed using web technologies and
+                accessibility evaluation tools.
+            </p>
+
+            <div class="technology-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Node.js</span>
+                <span>Express.js</span>
+                <span>Google Lighthouse</span>
+                <span>WCAG 2.2</span>
+                <span>jsPDF</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-cta section-container">
+        <span class="eyebrow">MAKE A DIFFERENCE</span>
+        <h2>Ready to evaluate a website?</h2>
+        <p>Start identifying accessibility barriers and explore opportunities for improvement.</p>
+
+        <a href="audit.html" class="btn btn-primary btn-large">
+            Start an Accessibility Audit
+            <i data-lucide="arrow-right"></i>
+        </a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="section-container footer-content">
+        <a href="index.html" class="brand">
+            <div class="brand-icon"><i data-lucide="accessibility"></i></div>
+            <span>Accessi<span class="brand-highlight">Check</span></span>
+        </a>
+
+        <p>Building a more inclusive digital world.</p>
+
+        <p class="copyright">© 2026 AccessiCheck. Accessibility for everyone.</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

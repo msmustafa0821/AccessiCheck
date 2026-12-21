@@ -1,0 +1,414 @@
+/* =====================================
+   ACCESSICHECK - AUDIT REPORTS
+   BACKGROUND: JET BLACK
+   TEXT: SOFT WHITE
+   ACCENT: FLAME ORANGE
+===================================== */
+
+.report-content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    background: var(--jet-black);
+    color: var(--soft-white);
+}
+
+/* Report statistics */
+
+.report-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.report-stat-card {
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.report-stat-card > span {
+    color: var(--soft-white-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.report-stat-card strong {
+    color: var(--soft-white);
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.report-stat-card small {
+    color: var(--soft-white-muted);
+    font-size: 12px;
+}
+
+/* History and detail panels */
+
+.report-history-section,
+.detailed-report {
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 26px;
+}
+
+.report-section-heading,
+.report-detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.report-section-heading h2,
+.report-detail-heading h2 {
+    color: var(--soft-white);
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.report-section-heading p,
+.report-detail-heading p {
+    color: var(--soft-white-muted);
+    font-size: 13px;
+}
+
+#reportSearch {
+    width: 250px;
+    padding: 11px 14px;
+    background: var(--jet-black);
+    color: var(--soft-white);
+    border: 1px solid var(--border-soft);
+    border-radius: 9px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+}
+
+#reportSearch::placeholder {
+    color: var(--soft-white-muted);
+}
+
+#reportSearch:focus {
+    border-color: var(--flame-orange);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+}
+
+/* Table */
+
+.report-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.report-table th {
+    text-align: left;
+    padding: 14px 12px;
+    color: var(--soft-white-muted);
+    background: var(--jet-black);
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.report-table td {
+    padding: 17px 12px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--soft-white);
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.report-table td small {
+    display: block;
+    margin-top: 3px;
+    color: var(--soft-white-muted);
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.report-table tbody tr:hover {
+    background: rgba(255, 107, 53, 0.06);
+}
+
+.report-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Score badges: good = soft white outline, average = orange outline,
+   poor = solid orange. Classes match js/report.js (report-score + tier). */
+
+.report-score {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.report-score.good {
+    color: var(--soft-white);
+    background: transparent;
+    border: 1px solid var(--soft-white);
+}
+
+.report-score.average {
+    color: var(--flame-orange);
+    background: transparent;
+    border: 1px solid var(--flame-orange);
+}
+
+.report-score.poor {
+    color: var(--jet-black);
+    background: var(--flame-orange);
+    border: 1px solid var(--flame-orange);
+}
+
+.report-score.na {
+    color: var(--soft-white-muted);
+    background: transparent;
+    border: 1px solid var(--border-soft);
+}
+
+/* Empty state */
+
+.report-empty-state {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.report-empty-state[hidden] {
+    display: none;
+}
+
+.report-empty-state > i,
+.report-empty-state > svg {
+    width: 40px;
+    height: 40px;
+    color: var(--soft-white-muted);
+    margin-bottom: 14px;
+}
+
+.report-empty-state h3 {
+    color: var(--soft-white);
+    margin-bottom: 8px;
+}
+
+.report-empty-state p {
+    color: var(--soft-white-muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* Shared small button used in the detail heading */
+
+.report-content .btn {
+    border: 1px solid transparent;
+}
+
+.report-content .btn-primary {
+    background: var(--flame-orange);
+    color: var(--jet-black);
+}
+
+.report-close {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border-soft);
+    border-radius: 9px;
+    background: var(--jet-black);
+    color: var(--soft-white-muted);
+    cursor: pointer;
+}
+
+.report-close:hover {
+    color: var(--flame-orange);
+    border-color: var(--flame-orange);
+}
+
+.report-detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Detailed report */
+
+.detailed-report {
+    scroll-margin-top: 90px;
+}
+
+.detailed-report[hidden] {
+    display: none;
+}
+
+.report-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.report-detail-stats article {
+    padding: 19px;
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.report-detail-stats article span {
+    color: var(--soft-white-muted);
+    font-size: 12px;
+}
+
+.report-detail-stats article strong {
+    color: var(--soft-white);
+    font-size: 25px;
+}
+
+.report-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 25px;
+}
+
+.report-detail-meta p {
+    color: var(--soft-white-muted);
+    font-size: 13px;
+}
+
+.report-detail-meta strong {
+    color: var(--soft-white);
+}
+
+/* Findings */
+
+.report-findings {
+    margin-top: 25px;
+}
+
+.report-findings h3 {
+    color: var(--soft-white);
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.report-issue-card {
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--flame-orange);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 13px;
+}
+
+.report-issue-card h4 {
+    color: var(--soft-white);
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.report-issue-card p {
+    color: var(--soft-white-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* WCAG tags: js/report.js renders .wcag-tag inside .report-issue-card */
+.wcag-tag,
+.report-wcag-tags span {
+    display: inline-block;
+    margin-top: 12px;
+    margin-right: 7px;
+    background: transparent;
+    color: var(--flame-orange);
+    border: 1px solid var(--flame-orange);
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Shared notice for "no data" messages in the detail view */
+.report-info-message,
+.report-empty-message {
+    padding: 18px;
+    border-radius: 10px;
+    background: var(--jet-black);
+    border: 1px solid var(--border-soft);
+    color: var(--soft-white-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.report-disclaimer {
+    margin-top: 25px;
+    padding: 16px;
+    background: var(--jet-black);
+    border: 1px solid var(--flame-orange);
+    border-radius: 10px;
+    color: var(--soft-white);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .report-stats,
+    .report-detail-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .report-history-section,
+    .detailed-report {
+        padding: 17px;
+    }
+
+    .report-stats,
+    .report-detail-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .report-section-heading,
+    .report-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #reportSearch {
+        width: 100%;
+    }
+
+    .report-detail-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in or create an AccessiCheck account.">
+    <title>Sign In | AccessiCheck</title>
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("accessiCheckTheme")||"dark"}catch(e){}</script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/login.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="login-page">
+
+<header class="navbar">
+    <a href="index.html" class="brand">
+        <div class="brand-icon"><i data-lucide="accessibility"></i></div>
+        <span>Accessi<span class="brand-highlight">Check</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <div class="nav-actions"></div>
+
+    <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i data-lucide="menu"></i>
+    </button>
+</header>
+
+<main class="login-main">
+    <section class="login-card">
+
+        <span class="eyebrow">SECURE ACCESS</span>
+        <h1 id="loginTitle">Sign in to AccessiCheck</h1>
+        <p class="login-subtitle" id="loginSubtitle">Continue to your audits and reports.</p>
+
+        <div class="login-tabs" role="tablist">
+            <button type="button" class="login-tab active" id="tabSignIn" role="tab" aria-selected="true">Sign in</button>
+            <button type="button" class="login-tab" id="tabSignUp" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <form id="authForm" novalidate>
+
+            <div class="form-group login-name" hidden>
+                <label for="authName">Full name</label>
+                <input type="text" id="authName" autocomplete="name" placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+                <label for="authEmail">Email address</label>
+                <input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="authPassword">Password</label>
+                <input type="password" id="authPassword" autocomplete="current-password" placeholder="At least 6 characters" required>
+            </div>
+
+            <div class="login-error" id="authError" role="alert" hidden></div>
+
+            <button type="submit" class="btn btn-primary login-submit" id="authSubmit">
+                Sign in
+            </button>
+        </form>
+
+        <div class="login-divider"><span>or</span></div>
+
+        <button type="button" class="btn btn-outline login-google" id="googleSignIn">
+            <i data-lucide="chrome"></i>
+            Continue with Google
+        </button>
+
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="section-container footer-content">
+        <p>Building a more inclusive digital world.</p>
+        <p class="copyright">© 2026 AccessiCheck.</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("accessiCheckTheme")||"dark"}catch(e){}</script>
+    <meta name="description" content="AccessiCheck accessibility analytics dashboard.">
+    <title>Dashboard | AccessiCheck</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dashboard-page" data-page="dashboard">
+    <script type="module">
+    import { requireSignIn } from "./js/auth.js";
+    requireSignIn();
+    </script>
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="index.html" class="brand sidebar-brand">
+                <div class="brand-icon"><i data-lucide="accessibility"></i></div>
+                <span>Accessi<span class="brand-highlight">Check</span></span>
+            </a>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a href="dashboard.html" class="sidebar-link active">
+                    <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                </a>
+
+                <a href="websites.html" class="sidebar-link">
+                    <i data-lucide="globe"></i><span>Websites</span>
+                </a>
+
+                <a href="audit.html" class="sidebar-link">
+                    <i data-lucide="scan-search"></i><span>New Audit</span>
+                </a>
+
+                <a href="report.html" class="sidebar-link">
+                    <i data-lucide="file-chart-column"></i><span>Audit Reports</span>
+                </a>
+
+                <a href="improvement.html" class="sidebar-link">
+                    <i data-lucide="accessibility"></i><span>Improvement Lab</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-label">ANALYTICS</div>
+
+            <nav class="sidebar-nav">
+                <a href="websites.html" class="sidebar-link">
+                    <i data-lucide="chart-no-axes-combined"></i><span>Website Comparison</span>
+                </a>
+
+                <a href="report.html" class="sidebar-link">
+                    <i data-lucide="lightbulb"></i><span>Recommendations</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <div class="help-icon"><i data-lucide="life-buoy"></i></div>
+                    <strong>Need help?</strong>
+                    <p>Learn about accessibility evaluation.</p>
+                    <a href="about.html">Learn more <i data-lucide="arrow-up-right"></i></a>
+                </div>
+
+                <a href="index.html" class="sidebar-link">
+                    <i data-lucide="house"></i><span>Back to Home</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" aria-expanded="false">
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <div class="breadcrumb">
+                        <span>AccessiCheck</span>
+                        <i data-lucide="chevron-right"></i>
+                        <strong>Dashboard</strong>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="live-indicator">
+                        <span></span> Evaluation overview
+                    </span>
+
+                    <a href="audit.html" class="btn btn-primary">
+                        <i data-lucide="plus"></i>
+                        New Audit
+                    </a>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+
+                <!-- Heading -->
+                <section class="dashboard-heading">
+                    <div>
+                        <span class="eyebrow">OVERVIEW</span>
+                        <h1>Accessibility Dashboard</h1>
+                        <p>Monitor accessibility performance across public-service websites.</p>
+                    </div>
+
+                    <div class="dashboard-date">
+                        <i data-lucide="calendar-days"></i>
+                        <span id="currentDate">Loading date...</span>
+                    </div>
+                </section>
+
+                <!-- Stats -->
+                <section class="stats-grid" aria-label="Accessibility statistics">
+
+                    <article class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span>Total Websites</span>
+                            <div class="stat-icon blue"><i data-lucide="globe"></i></div>
+                        </div>
+                        <h2 id="totalWebsites">10</h2>
+                        <p><span class="positive">10 targets</span> in evaluation directory</p>
+                    </article>
+
+                    <article class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span>Average Score</span>
+                            <div class="stat-icon purple"><i data-lucide="gauge"></i></div>
+                        </div>
+                        <h2 id="averageScore">--</h2>
+                        <p>Based on latest audit per website</p>
+                    </article>
+
+                    <article class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span>Total Violations</span>
+                            <div class="stat-icon orange"><i data-lucide="alert-triangle"></i></div>
+                        </div>
+                        <h2 id="totalViolations">--</h2>
+                        <p>Failed checks in latest audits</p>
+                    </article>
+
+                    <article class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span>Total Audits</span>
+                            <div class="stat-icon red"><i data-lucide="shield-alert"></i></div>
+                        </div>
+                        <h2 id="totalAudits">--</h2>
+                        <p>Saved evaluations on this device</p>
+                    </article>
+
+                </section>
+
+                <!-- Charts -->
+                <section class="analytics-grid">
+
+                    <article class="panel score-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Accessibility Score Distribution</h2>
+                                <p>Distribution of evaluated websites by score range</p>
+                            </div>
+                            <span class="panel-tag">Score analysis</span>
+                        </div>
+
+                        <div class="score-chart" id="scoreChart">
+                            <div class="chart-placeholder">Audit data will appear here.</div>
+                        </div>
+
+                        <div class="chart-legend">
+                            <span><i class="legend-dot green-dot"></i> Strong (90–100)</span>
+                            <span><i class="legend-dot blue-dot"></i> Good (75–89)</span>
+                            <span><i class="legend-dot orange-dot"></i> Needs improvement (50–74)</span>
+                            <span><i class="legend-dot red-dot"></i> Poor (0–49)</span>
+                        </div>
+                    </article>
+
+                    <article class="panel severity-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Failed Checks by Type</h2>
+                                <p>Binary and numeric findings in latest audits</p>
+                            </div>
+                        </div>
+
+                        <div class="severity-chart" id="severityChart">
+                            <div class="chart-placeholder">No verified findings loaded.</div>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- WCAG and quick actions -->
+                <section class="secondary-grid">
+
+                    <article class="panel wcag-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>WCAG Principles</h2>
+                                <p>Evaluation coverage across four principles</p>
+                            </div>
+                            <span class="panel-tag">WCAG 2.2</span>
+                        </div>
+
+                        <div class="principle-list" id="principleList">
+                            <p class="empty-message">Principle-wise evaluation data will appear here.</p>
+                        </div>
+                    </article>
+
+                    <article class="panel quick-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Quick Actions</h2>
+                                <p>Continue your accessibility work</p>
+                            </div>
+                        </div>
+
+                        <a href="audit.html" class="quick-action">
+                            <div class="quick-icon blue"><i data-lucide="scan-search"></i></div>
+                            <div><strong>Start New Audit</strong><small>Evaluate a public website</small></div>
+                            <i data-lucide="chevron-right"></i>
+                        </a>
+
+                        <a href="websites.html" class="quick-action">
+                            <div class="quick-icon purple"><i data-lucide="globe"></i></div>
+                            <div><strong>Explore Websites</strong><small>Browse the evaluation directory</small></div>
+                            <i data-lucide="chevron-right"></i>
+                        </a>
+
+                        <a href="improvement.html" class="quick-action">
+                            <div class="quick-icon green"><i data-lucide="accessibility"></i></div>
+                            <div><strong>Improvement Lab</strong><small>Experience accessible design</small></div>
+                            <i data-lucide="chevron-right"></i>
+                        </a>
+                    </article>
+
+                </section>
+
+                <!-- Website table -->
+                <section class="panel website-table-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Government Website Evaluations</h2>
+                            <p>Overview of websites selected for accessibility assessment</p>
+                        </div>
+
+                        <a href="websites.html" class="text-link">
+                            View all websites <i data-lucide="arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Website</th>
+                                    <th>Category</th>
+                                    <th>Score</th>
+                                    <th>Issues</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dashboardWebsiteTable">
+                                <tr>
+                                    <td colspan="6" class="empty-message">Loading websites...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="sidebar-footer-wrap">
+    <button type="button" class="sidebar-footer sidebar-footer-btn" id="principlesToggle" aria-expanded="false" aria-controls="principlesPanel">
+        <div class="sidebar-footer-icon">
+            <i data-lucide="shield-check"></i>
+        </div>
+        <div>
+            <strong>Accessibility First</strong>
+            <small>Building inclusive experiences</small>
+        </div>
+        <i data-lucide="chevron-down" class="sidebar-footer-chevron"></i>
+    </button>
+
+    <div class="sidebar-footer-panel" id="principlesPanel" hidden>
+        <p>AccessiCheck follows the four WCAG principles: content must be Perceivable, Operable, Understandable and Robust.</p>
+        <a href="about.html">Learn how we evaluate <i data-lucide="arrow-up-right"></i></a>
+    </div>
+</div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    <p>© 2026 AccessiCheck. Digital accessibility for everyone.</p>
+                    <span>WCAG 2.2 evaluation framework</span>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
