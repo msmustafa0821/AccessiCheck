@@ -9,7 +9,7 @@ const { initializeApp, applicationDefault } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Firebase Admin uses GOOGLE_APPLICATION_CREDENTIALS from the environment.
 // The key file stays outside the project folder.
@@ -24,7 +24,8 @@ app.use(cors({
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "http://localhost:5500",
-        "http://127.0.0.1:5500"
+        "http://127.0.0.1:5500",
+        "https://msmustafa0821.github.io"
     ],
     methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
