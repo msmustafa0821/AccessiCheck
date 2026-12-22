@@ -21,7 +21,7 @@ initializeApp({
 // Allow the API to be called from the same origin and from Live Server (5500)
 app.use(cors({
     origin: [
-        "https://accessicheck-u9la.onrender.com",
+        "https://accessicheck-docker.onrender.com",
         "http://127.0.0.1:3000",
         "http://localhost:5500",
         "http://127.0.0.1:5500",
