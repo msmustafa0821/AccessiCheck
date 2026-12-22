@@ -27,19 +27,55 @@ initializeApp({
 // CORS CONFIGURATION
 // =====================================
 
-app.use(cors({
-    origin: [
-        "https://accessicheck-docker.onrender.com",
-        "https://msmustafa0821.github.io",
-        "http://127.0.0.1:3000",
-        "http://localhost:5500",
-        "http://127.0.0.1:5500"
+const allowedOrigins = [
+    "https://msmustafa0821.github.io",
+    "https://accessicheck-docker.onrender.com",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000"
+];
+
+const corsOptions = {
+    origin: function (origin, callback) {
+        // Allow requests without an Origin header (health checks, etc.)
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        console.warn("Blocked CORS origin:", origin);
+
+        return callback(new Error("Origin not allowed by CORS"));
+    },
+
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+
+    allowedHeaders: [
+        "Content-Type",
+        "Authorization"
     ],
-    methods: ["GET", "POST", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+
+    optionsSuccessStatus: 204
+};
+
+// Apply CORS before all routes and middleware.
+app.use(cors(corsOptions));
+
+// Explicitly handle browser preflight requests.
+app.options(/.*/, cors(corsOptions));
+
+// =====================================
+// BODY PARSER
+// =====================================
+
+app.use(express.json({
+    limit: "1mb"
 }));
 
-app.use(express.json({ limit: "1mb" }));
+// =====================================
+// STATIC FILES
+// =====================================
+
 app.use(express.static(__dirname));
 
 // =====================================
@@ -48,6 +84,7 @@ app.use(express.static(__dirname));
 
 async function requireAuth(req, res, next) {
     const header = req.headers.authorization || "";
+
     const match = header.match(/^Bearer (.+)$/);
 
     if (!match) {
@@ -58,7 +95,9 @@ async function requireAuth(req, res, next) {
 
     try {
         req.user = await getAuth().verifyIdToken(match[1]);
+
         next();
+
     } catch (error) {
         console.error(
             "Token verification failed:",
@@ -72,6 +111,19 @@ async function requireAuth(req, res, next) {
 }
 
 // =====================================
+// ROOT / HEALTH CHECK
+// =====================================
+
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "OK",
+        service: "AccessiCheck Backend",
+        cors: "Configured",
+        timestamp: new Date().toISOString()
+    });
+});
+
+// =====================================
 // LIGHTHOUSE ACCESSIBILITY AUDIT
 // =====================================
 
@@ -81,7 +133,6 @@ app.post("/api/audit", requireAuth, async (req, res) => {
 
     let chrome;
 
-    // Reject concurrent audits to protect free-tier memory.
     if (auditInProgress) {
         return res.status(429).json({
             error: "Another audit is running. Please try again shortly."
@@ -91,7 +142,10 @@ app.post("/api/audit", requireAuth, async (req, res) => {
     auditInProgress = true;
 
     try {
-        const { url, strategy = "desktop" } = req.body;
+        const {
+            url,
+            strategy = "desktop"
+        } = req.body;
 
         if (!url || !["desktop", "mobile"].includes(strategy)) {
             return res.status(400).json({
@@ -99,7 +153,15 @@ app.post("/api/audit", requireAuth, async (req, res) => {
             });
         }
 
-        const target = new URL(url);
+        let target;
+
+        try {
+            target = new URL(url);
+        } catch {
+            return res.status(400).json({
+                error: "Please enter a valid website URL."
+            });
+        }
 
         if (!["http:", "https:"].includes(target.protocol)) {
             return res.status(400).json({
@@ -174,9 +236,11 @@ app.post("/api/audit", requireAuth, async (req, res) => {
         }
 
         const report = runnerResult.lhr;
+
         const accessibility = report.categories.accessibility;
 
         const audits = accessibility.auditRefs.map(reference => {
+
             const audit = report.audits[reference.id];
 
             return {
@@ -205,6 +269,7 @@ app.post("/api/audit", requireAuth, async (req, res) => {
         });
 
     } catch (error) {
+
         console.error("Audit error:", error);
 
         if (!res.headersSent) {
@@ -214,10 +279,13 @@ app.post("/api/audit", requireAuth, async (req, res) => {
         }
 
     } finally {
+
         if (chrome) {
             try {
                 await chrome.kill();
+
                 console.log("Chromium closed successfully.");
+
             } catch (error) {
                 console.error(
                     "Chrome cleanup error:",
@@ -235,6 +303,7 @@ app.post("/api/audit", requireAuth, async (req, res) => {
 // =====================================
 
 const GEMINI_MODEL = "gemini-3.5-flash-lite";
+
 const MAX_QUESTION_LENGTH = 1000;
 
 const SYSTEM_PROMPT = `
@@ -267,11 +336,13 @@ Use short code examples whenever useful.
 let geminiClient = null;
 
 async function getGeminiClient() {
+
     if (!process.env.GEMINI_API_KEY) {
         throw new Error("GEMINI_API_KEY is missing.");
     }
 
     if (!geminiClient) {
+
         const { GoogleGenAI } = await import("@google/genai");
 
         geminiClient = new GoogleGenAI({
@@ -287,8 +358,12 @@ async function getGeminiClient() {
 // =====================================
 
 app.post("/api/assistant", requireAuth, async (req, res) => {
+
     try {
-        const question = String(req.body.question || "").trim();
+
+        const question = String(
+            req.body.question || ""
+        ).trim();
 
         if (!question) {
             return res.status(400).json({
@@ -317,6 +392,7 @@ app.post("/api/assistant", requireAuth, async (req, res) => {
         });
 
     } catch (error) {
+
         console.error("Assistant error:", error);
 
         return res.status(500).json({
@@ -326,13 +402,19 @@ app.post("/api/assistant", requireAuth, async (req, res) => {
 });
 
 // =====================================
-// HEALTH CHECK
+// GLOBAL ERROR HANDLER
 // =====================================
 
-app.get("/health", (req, res) => {
-    res.json({
-        status: "OK",
-        service: "AccessiCheck Backend"
+app.use((err, req, res, next) => {
+
+    console.error("Server error:", err.message);
+
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    return res.status(500).json({
+        error: "An unexpected server error occurred."
     });
 });
 
@@ -341,5 +423,12 @@ app.get("/health", (req, res) => {
 // =====================================
 
 app.listen(PORT, "0.0.0.0", () => {
-    console.log(`AccessiCheck backend running on port ${PORT}`);
+
+    console.log("----------------------------------");
+    console.log("AccessiCheck Backend Started");
+    console.log(`Port: ${PORT}`);
+    console.log("CORS enabled for:");
+    allowedOrigins.forEach(origin => console.log(`- ${origin}`));
+    console.log("----------------------------------");
+
 });
