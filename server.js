@@ -1,44 +1,49 @@
+
 require("dotenv").config();
+
 const express = require("express");
 const lighthouse = require("lighthouse").default;
 const chromeLauncher = require("chrome-launcher");
 const cors = require("cors");
 const path = require("path");
 const { pathToFileURL } = require("url");
+
 const { initializeApp, applicationDefault } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Firebase Admin uses GOOGLE_APPLICATION_CREDENTIALS from the environment.
-// The key file stays outside the project folder.
+// =====================================
+// FIREBASE ADMIN INITIALIZATION
+// =====================================
+
 initializeApp({
     credential: applicationDefault(),
     projectId: "accessicheck-afad1"
 });
 
-// Allow the API to be called from the same origin and from Live Server (5500)
+// =====================================
+// CORS CONFIGURATION
+// =====================================
+
 app.use(cors({
     origin: [
         "https://accessicheck-docker.onrender.com",
+        "https://msmustafa0821.github.io",
         "http://127.0.0.1:3000",
         "http://localhost:5500",
-        "http://127.0.0.1:5500",
-        "https://msmustafa0821.github.io"
+        "http://127.0.0.1:5500"
     ],
     methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
-app.use(express.json());
-
-// Serve the website pages (index.html, audit.html, css/, js/) from this server
+app.use(express.json({ limit: "1mb" }));
 app.use(express.static(__dirname));
 
-
 // =====================================
-// AUTH: verifies the Firebase ID token
+// AUTHENTICATION MIDDLEWARE
 // =====================================
 
 async function requireAuth(req, res, next) {
@@ -55,7 +60,10 @@ async function requireAuth(req, res, next) {
         req.user = await getAuth().verifyIdToken(match[1]);
         next();
     } catch (error) {
-        console.error("Token verification failed:", error.code || error.message);
+        console.error(
+            "Token verification failed:",
+            error.code || error.message
+        );
 
         return res.status(401).json({
             error: "Your session has expired. Please sign in again."
@@ -63,13 +71,24 @@ async function requireAuth(req, res, next) {
     }
 }
 
+// =====================================
+// LIGHTHOUSE ACCESSIBILITY AUDIT
+// =====================================
 
-// =====================================
-// LIGHTHOUSE AUDIT
-// =====================================
+let auditInProgress = false;
 
 app.post("/api/audit", requireAuth, async (req, res) => {
+
     let chrome;
+
+    // Reject concurrent audits to protect free-tier memory.
+    if (auditInProgress) {
+        return res.status(429).json({
+            error: "Another audit is running. Please try again shortly."
+        });
+    }
+
+    auditInProgress = true;
 
     try {
         const { url, strategy = "desktop" } = req.body;
@@ -116,18 +135,22 @@ app.post("/api/audit", requireAuth, async (req, res) => {
             pathToFileURL(configPath).href
         );
 
+        console.log("Launching Chromium...");
+
         chrome = await chromeLauncher.launch({
-    chromeFlags: [
-        "--headless",
-        "--no-sandbox",
-        "--disable-gpu",
-        "--disable-dev-shm-usage",
-        "--disable-extensions",
-        "--disable-background-networking",
-        "--disable-sync",
-        "--no-zygote"
-    ]
-});
+            chromeFlags: [
+                "--headless",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--disable-dev-shm-usage",
+                "--disable-extensions",
+                "--disable-background-networking",
+                "--disable-sync",
+                "--no-zygote"
+            ]
+        });
+
+        console.log("Chromium launched successfully.");
 
         const options = {
             logLevel: "error",
@@ -136,7 +159,9 @@ app.post("/api/audit", requireAuth, async (req, res) => {
             onlyCategories: ["accessibility"]
         };
 
-        console.log(`[${req.user.uid}] Starting ${strategy} audit: ${target.href}`);
+        console.log(
+            `[${req.user.uid}] Starting ${strategy} audit: ${target.href}`
+        );
 
         const runnerResult = await lighthouse(
             target.href,
@@ -167,7 +192,11 @@ app.post("/api/audit", requireAuth, async (req, res) => {
             };
         });
 
-        res.json({
+        console.log(
+            `Audit completed. Accessibility score: ${accessibility.score}`
+        );
+
+        return res.json({
             score: accessibility.score,
             finalUrl: report.finalDisplayedUrl,
             fetchTime: report.fetchTime,
@@ -178,19 +207,31 @@ app.post("/api/audit", requireAuth, async (req, res) => {
     } catch (error) {
         console.error("Audit error:", error);
 
-        res.status(500).json({
-            error: error.message || "Accessibility audit failed."
-        });
+        if (!res.headersSent) {
+            return res.status(500).json({
+                error: error.message || "Accessibility audit failed."
+            });
+        }
 
     } finally {
         if (chrome) {
-            await chrome.kill();
+            try {
+                await chrome.kill();
+                console.log("Chromium closed successfully.");
+            } catch (error) {
+                console.error(
+                    "Chrome cleanup error:",
+                    error.message
+                );
+            }
         }
+
+        auditInProgress = false;
     }
 });
 
 // =====================================
-// AI ASSISTANT (accessibility topics only)
+// AI ASSISTANT
 // =====================================
 
 const GEMINI_MODEL = "gemini-3.5-flash-lite";
@@ -227,7 +268,7 @@ let geminiClient = null;
 
 async function getGeminiClient() {
     if (!process.env.GEMINI_API_KEY) {
-        throw new Error("GEMINI_API_KEY is missing from .env");
+        throw new Error("GEMINI_API_KEY is missing.");
     }
 
     if (!geminiClient) {
@@ -241,8 +282,9 @@ async function getGeminiClient() {
     return geminiClient;
 }
 
-
+// =====================================
 // AI ASSISTANT API
+// =====================================
 
 app.post("/api/assistant", requireAuth, async (req, res) => {
     try {
@@ -270,25 +312,34 @@ app.post("/api/assistant", requireAuth, async (req, res) => {
             }
         });
 
-        res.json({
+        return res.json({
             answer: response.text
         });
 
     } catch (error) {
         console.error("Assistant error:", error);
 
-        res.status(500).json({
+        return res.status(500).json({
             error: "The assistant could not answer right now. Please try again later."
         });
     }
 });
 
+// =====================================
+// HEALTH CHECK
+// =====================================
 
+app.get("/health", (req, res) => {
+    res.json({
+        status: "OK",
+        service: "AccessiCheck Backend"
+    });
+});
 
 // =====================================
 // START SERVER
 // =====================================
 
-app.listen(PORT, () => {
-    console.log(`AccessiCheck backend running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`AccessiCheck backend running on port ${PORT}`);
 });
