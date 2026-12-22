@@ -3,11 +3,15 @@
    Uses local Express + Lighthouse backend
 ========================================= */
 
-// Local backend endpoint
 import { waitForUser } from "./auth.js";
 
-const AUDIT_API = "https://accessicheck-docker.onrender.com/api/audit";
-
+// Use the local backend when the page runs on localhost,
+// and the Render backend when the page is hosted on GitHub Pages.
+const AUDIT_API =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+        ? "http://localhost:3000/api/audit"
+        : "https://accessicheck-docker.onrender.com/api/audit";
 
 const STORAGE_KEY = "accessiCheckAuditHistory";
 
@@ -242,8 +246,9 @@ function saveAuditHistory(report, results) {
 
 
 // =========================================
-// CALL LOCAL LIGHTHOUSE BACKEND
+// CALL THE AUDIT BACKEND
 // =========================================
+
 async function runAccessibilityAudit(url, strategy) {
 
     // Wait for Firebase to restore the session, then get a fresh token
@@ -255,28 +260,40 @@ async function runAccessibilityAudit(url, strategy) {
 
     const token = await user.getIdToken();
 
-    const response = await fetch(AUDIT_API, {
-        method: "POST",
-
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
-        },
-
-        body: JSON.stringify({
-            url: url,
-            strategy: strategy
-        })
-    });
-
-    let data;
+    let response;
 
     try {
-        data = await response.json();
-    } catch {
+        response = await fetch(AUDIT_API, {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+
+            body: JSON.stringify({
+                url: url,
+                strategy: strategy
+            })
+        });
+    } catch (networkError) {
+        // "Failed to fetch" means the browser could not get any response,
+        // for example during a CORS block, a server crash, or a cold start.
         throw new Error(
-            "The backend returned an invalid response. Please check the server."
+            "Could not reach the audit server. It may be starting up " +
+            "(free hosting can take up to a minute). Please try again."
         );
+    }
+
+    // Read the body as text first so non-JSON error pages do not break parsing
+    const text = await response.text();
+
+    let data = {};
+
+    try {
+        data = text ? JSON.parse(text) : {};
+    } catch {
+        data = {};
     }
 
     if (!response.ok) {
