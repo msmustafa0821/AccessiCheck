@@ -117,12 +117,17 @@ app.post("/api/audit", requireAuth, async (req, res) => {
         );
 
         chrome = await chromeLauncher.launch({
-            chromeFlags: [
-                "--headless",
-                "--no-sandbox",
-                "--disable-gpu"
-            ]
-        });
+    chromeFlags: [
+        "--headless",
+        "--no-sandbox",
+        "--disable-gpu",
+        "--disable-dev-shm-usage",
+        "--disable-extensions",
+        "--disable-background-networking",
+        "--disable-sync",
+        "--no-zygote"
+    ]
+});
 
         const options = {
             logLevel: "error",
